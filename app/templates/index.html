@@ -1,46 +1,53 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="heading">
-    <h1>Мои задачи</h1>
-    <a class="button" href="{% url 'tasks:create' %}">Создать задачу</a>
-</div>
-<form class="filters" method="get" action="{% url 'tasks:list' %}">
-    <label for="status">Статус</label>
-    <select name="status" id="status">
-        <option value="">Все</option>
-        {% for value, label in statuses %}
-            <option value="{{ value }}"{% if selected_status == value %} selected{% endif %}>{{ label }}</option>
-        {% endfor %}
-    </select>
-    <button class="button secondary" type="submit">Применить</button>
-</form>
-<ul class="tasks">
-    {% for task in tasks %}
-        <li class="card task">
-            <div>
-                <h2><a href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a></h2>
-                <p class="metadata">
-                    <span class="status {{ task.status }}">{{ task.get_status_display }}</span>
-                    <time datetime="{{ task.created_at|date:'c' }}">{{ task.created_at|date:"d.m.Y H:i" }}</time>
-                </p>
-            </div>
-            <a href="{% url 'tasks:update' task.pk %}">Редактировать</a>
-        </li>
-    {% empty %}
-        <li class="card empty">
-            {% if selected_status %}Задач с этим статусом пока нет.{% else %}У вас пока нет задач.{% endif %}
-        </li>
+<header class="page-heading">
+    <div>
+        <h1>Мои задачи</h1>
+        <p class="muted">Задач в списке: {{ paginator.count }}</p>
+    </div>
+    <a class="button" href="{% url 'tasks:create' %}">Создать задачу <span aria-hidden="true">+</span></a>
+</header>
+
+<nav class="filters" aria-label="Фильтр по статусу">
+    <a href="{% url 'tasks:list' %}"{% if not selected_status %} aria-current="page"{% endif %}>Все</a>
+    {% for value, label in statuses %}
+        <a href="{% url 'tasks:list' %}?status={{ value }}"{% if selected_status == value %} aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
-</ul>
+</nav>
+
+{% if tasks %}
+    <table class="task-list" aria-label="Список задач">
+        <thead>
+            <tr><th scope="col">Задача</th><th scope="col">Статус</th><th scope="col">Создана</th><th scope="col"><span class="sr-only">Действия</span></th></tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+                <tr class="task">
+                    <th scope="row"><a href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a></th>
+                    <td><span class="status {{ task.status }}">{{ task.get_status_display }}</span></td>
+                    <td><time datetime="{{ task.created_at|date:'c' }}">{{ task.created_at|date:"d.m.Y H:i" }}</time></td>
+                    <td><a class="edit-link" href="{% url 'tasks:update' task.pk %}" aria-label="Редактировать: {{ task.title }}">Редактировать</a></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="empty">
+        {% if selected_status %}Задач с этим статусом пока нет.{% else %}У вас пока нет задач.{% endif %}
+    </div>
+{% endif %}
+
 {% if is_paginated %}
     <nav class="pagination" aria-label="Страницы">
-        {% if page_obj.has_previous %}
-            <a href="{% querystring page=page_obj.previous_page_number %}">Назад</a>
-        {% endif %}
         <span>Страница {{ page_obj.number }} из {{ paginator.num_pages }}</span>
-        {% if page_obj.has_next %}
-            <a href="{% querystring page=page_obj.next_page_number %}">Вперёд</a>
-        {% endif %}
+        <div>
+            {% if page_obj.has_previous %}
+                <a class="button secondary" href="{% querystring page=page_obj.previous_page_number %}">Назад</a>
+            {% endif %}
+            {% if page_obj.has_next %}
+                <a class="button secondary" href="{% querystring page=page_obj.next_page_number %}">Вперёд</a>
+            {% endif %}
+        </div>
     </nav>
 {% endif %}
 {% endblock %}

@@ -1,13 +1,16 @@
 {% extends "base.html" %}
 {% block title %}Вход{% endblock %}
 {% block content %}
-<section class="card narrow">
-    <h1>Вход</h1>
-    <form method="post">
+<section class="editor login">
+    <header>
+        <h1>Вход</h1>
+        <p class="muted">Войдите, чтобы открыть свои задачи.</p>
+    </header>
+    <form method="post" class="fields">
         {% csrf_token %}
         {{ form.as_p }}
         <input type="hidden" name="next" value="{{ next }}">
-        <button class="button" type="submit">Войти</button>
+        <button class="button" type="submit">Войти <span aria-hidden="true">→</span></button>
     </form>
 </section>
 {% endblock %}

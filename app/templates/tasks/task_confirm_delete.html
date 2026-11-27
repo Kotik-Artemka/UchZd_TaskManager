@@ -1,13 +1,16 @@
 {% extends "base.html" %}
 {% block title %}Удаление задачи{% endblock %}
 {% block content %}
-<section class="card narrow">
-    <h1>Удалить задачу?</h1>
-    <p>Задача «{{ task.title }}» будет удалена.</p>
+<a class="back-link" href="{% url 'tasks:detail' task.pk %}">← К задаче</a>
+<section class="editor confirm">
+    <header>
+        <h1>Удалить задачу?</h1>
+        <p>Задача «{{ task.title }}» будет удалена.</p>
+    </header>
     <form class="actions" method="post">
         {% csrf_token %}
+        <a class="button secondary" href="{% url 'tasks:detail' task.pk %}">Отмена</a>
         <button class="button destructive" type="submit">Удалить</button>
-        <a href="{% url 'tasks:detail' task.pk %}">Отмена</a>
     </form>
 </section>
 {% endblock %}

@@ -7,22 +7,24 @@
     <title>{% block title %}Мои задачи{% endblock %} · УчЗд</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body>
-    <header class="site-header">
-        <nav class="wrap nav" aria-label="Главная навигация">
-            <a class="brand" href="{% url 'tasks:list' %}">УчЗд</a>
-            {% if user.is_authenticated %}
+<body class="{% if not user.is_authenticated %}guest{% endif %}">
+    <header class="rail">
+        <a class="brand" href="{% url 'tasks:list' %}">Уч<span>Зд</span></a>
+        {% if user.is_authenticated %}
+            <nav class="rail-links" aria-label="Главная навигация">
                 <a href="{% url 'tasks:list' %}">Мои задачи</a>
                 {% if user.is_staff %}<a href="{% url 'admin:index' %}">Админка</a>{% endif %}
-                <span class="account">{{ user.username }}</span>
+            </nav>
+            <div class="rail-account">
+                <span class="username">{{ user.username }}</span>
                 <form method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
-                    <button class="button secondary" type="submit">Выйти</button>
+                    <button class="sign-out" type="submit">Выйти</button>
                 </form>
-            {% endif %}
-        </nav>
+            </div>
+        {% endif %}
     </header>
-    <main class="wrap main">
+    <main class="workspace">
         {% block content %}{% endblock %}
     </main>
 </body>
