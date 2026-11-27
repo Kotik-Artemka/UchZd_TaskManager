@@ -12,13 +12,20 @@
 python -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python manage.py migrate
-.venv/bin/python manage.py createsuperuser
 .venv/bin/python manage.py runserver 127.0.0.1:3000
 ```
 
 На Windows используй `.venv\Scripts\python.exe` вместо `.venv/bin/python`.
 Приложение открывается по адресу `http://127.0.0.1:3000/`.
-Миграции создают `db.sqlite3`. Данные сохраняются между запусками.
+Миграции создают `db.sqlite3` и локального суперпользователя `uchzd_admin` для `/admin/`.
+При первом создании аккаунта команда `migrate` выводит случайный пароль в терминал.
+Данные сохраняются между запусками, повторная миграция пароль не меняет.
+Если пароль потерялся, задай новый командой `python manage.py changepassword uchzd_admin`.
+
+Свой логин и пароль можно указать через `UCHZD_ADMIN_USERNAME` и
+`UCHZD_ADMIN_PASSWORD` до первого применения миграции `0004_demo_admin`.
+Если `DJANGO_DEBUG=0`, миграция создаёт аккаунт только при заданном `UCHZD_ADMIN_PASSWORD`.
+Обычных пользователей добавляет администратор через `/admin/`.
 
 ## Демонстрация
 
