@@ -14,7 +14,7 @@ class OwnedTasksMixin(LoginRequiredMixin):
 
 
 class TaskListView(OwnedTasksMixin, ListView):
-    template_name = "tasks/task_list.html"
+    template_name = "index.html"
     paginate_by = 5
     context_object_name = "tasks"
 

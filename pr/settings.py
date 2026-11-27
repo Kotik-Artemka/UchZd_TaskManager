@@ -13,7 +13,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "tasks.apps.TasksConfig",
+    "app.apps.TasksConfig",
 ]
 
 MIDDLEWARE = [
@@ -26,11 +26,11 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "config.urls"
+ROOT_URLCONF = "pr.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"],
+        "DIRS": [],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -41,7 +41,7 @@ TEMPLATES = [
         },
     },
 ]
-WSGI_APPLICATION = "config.wsgi.application"
+WSGI_APPLICATION = "pr.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -66,5 +66,9 @@ LANGUAGE_CODE = "ru"
 TIME_ZONE = "Asia/Yekaterinburg"
 USE_TZ = True
 STATIC_URL = "/static/"
-STATICFILES_DIRS = [BASE_DIR / "static"]
+STATICFILES_DIRS = [
+    ("css", BASE_DIR / "app/templates/css"),
+    ("js", BASE_DIR / "app/templates/js"),
+    BASE_DIR / "app/templates/static",
+]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
