@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }}{% endblock %}
+{% block content %}
+<a href="{% url 'tasks:list' %}">← К списку задач</a>
+<article class="card detail">
+    <h1>{{ task.title }}</h1>
+    <p><span class="status {{ task.status }}">{{ task.get_status_display }}</span></p>
+    <h2>Описание</h2>
+    {% if task.description %}
+        {{ task.description|linebreaks }}
+    {% else %}
+        <p class="muted">Без описания</p>
+    {% endif %}
+    <dl>
+        <dt>Создана</dt><dd>{{ task.created_at|date:"d.m.Y H:i" }}</dd>
+        <dt>Изменена</dt><dd>{{ task.updated_at|date:"d.m.Y H:i" }}</dd>
+    </dl>
+    <div class="actions">
+        <a class="button" href="{% url 'tasks:update' task.pk %}">Редактировать</a>
+        <a class="button secondary danger" href="{% url 'tasks:delete' task.pk %}">Удалить</a>
+    </div>
+</article>
+{% endblock %}

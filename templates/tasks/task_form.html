@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Редактирование задачи{% else %}Новая задача{% endif %}{% endblock %}
+{% block content %}
+<section class="card narrow">
+    <h1>{% if object %}Редактирование задачи{% else %}Новая задача{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button class="button" type="submit">Сохранить</button>
+            {% if object %}
+                <a href="{% url 'tasks:detail' object.pk %}">Отмена</a>
+            {% else %}
+                <a href="{% url 'tasks:list' %}">Отмена</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+{% endblock %}
